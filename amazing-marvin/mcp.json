@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "amazing-marvin": {
-      "command": "node",
-      "args": ["PLACEHOLDER_SERVER_PATH/index.js"],
+      "command": "npx",
+      "args": ["-y", "amazing-marvin-mcp-server"],
       "env": {
         "MARVIN_API_TOKEN": "YOUR_MARVIN_API_TOKEN",
         "MARVIN_FULL_ACCESS_TOKEN": "YOUR_MARVIN_FULL_ACCESS_TOKEN"

@@ -38,14 +38,8 @@ The API uses two levels of authentication: a standard API token for common opera
 
 ### Installation
 
-1. After installing this power, navigate to the MCP server directory and install dependencies:
-
-```bash
-cd <power-installation-path>/mcp-server
-npm install
-```
-
-2. Replace the placeholders in `mcp.json` with your actual values (see MCP Config Placeholders below).
+1. After installing this power, replace the token placeholders in your MCP configuration with your actual values (see MCP Config Placeholders below).
+2. The MCP server runs automatically via `npx` — no manual installation needed.
 
 ### Rate Limits
 
@@ -156,9 +150,8 @@ You've hit the rate limit. Wait before making more requests. Remember: max 1 que
 ### MCP Server Won't Start
 
 1. Verify Node.js 18+ is installed: `node --version`
-2. Ensure dependencies are installed: `cd mcp-server && npm install`
-3. Check the server path in `mcp.json` is correct (absolute path to `index.js`)
-4. Verify environment variables are set
+2. Try running manually: `npx -y amazing-marvin-mcp-server`
+3. Verify environment variables are set
 
 ### Tasks Not Appearing
 
@@ -177,11 +170,7 @@ You've hit the rate limit. Wait before making more requests. Remember: max 1 que
 
 ## MCP Config Placeholders
 
-Before using this power, replace the following placeholders in `mcp.json`:
-
-- **`PLACEHOLDER_SERVER_PATH`**: Absolute path to the `mcp-server` directory inside this power's installation folder.
-  - After installing the power, find the installation path and use the full path to the `mcp-server` folder
-  - Example: `/Users/yourname/.kiro/powers/amazing-marvin/mcp-server`
+Before using this power, replace the following placeholders in your MCP configuration:
 
 - **`YOUR_MARVIN_API_TOKEN`**: Your Amazing Marvin API token for standard operations.
   - Open Amazing Marvin → Settings (gear icon) → API
@@ -192,13 +181,13 @@ Before using this power, replace the following placeholders in `mcp.json`:
   - Copy the "Full Access Token" value
   - This is optional if you only need standard operations, but required for direct database access tools
 
-After replacing placeholders, your `mcp.json` should look like:
+After replacing placeholders, your MCP config should look like:
 ```json
 {
   "mcpServers": {
     "amazing-marvin": {
-      "command": "node",
-      "args": ["/Users/yourname/.kiro/powers/amazing-marvin/mcp-server/index.js"],
+      "command": "npx",
+      "args": ["-y", "amazing-marvin-mcp-server"],
       "env": {
         "MARVIN_API_TOKEN": "your-actual-api-token",
         "MARVIN_FULL_ACCESS_TOKEN": "your-actual-full-access-token"
